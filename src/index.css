@@ -1,0 +1,194 @@
+:root {
+  --primary-color: #ff9a9e;
+  --secondary-color: #fad0c4;
+  --bg-color: #fdfbfb;
+  --panel-bg: #ffffff;
+  --text-color: #333;
+  
+  /* Escala base - ajustada para 4K */
+  --scale: 0.7;
+}
+
+/* Pantalla 4K (3840x2160) */
+@media (min-width: 3840px) {
+  :root {
+    --scale: 0.9;
+  }
+}
+
+/* Pantalla 2K-4K (2560px+) */
+@media (min-width: 2560px) and (max-width: 3839px) {
+  :root {
+    --scale: 0.75;
+  }
+}
+
+/* Pantalla Full HD Grande (1920px+) */
+@media (min-width: 1920px) and (max-width: 2559px) {
+  :root {
+    --scale: 0.65;
+  }
+}
+
+/* Pantalla grande (1440px+) */
+@media (min-width: 1440px) and (max-width: 1919px) {
+  :root {
+    --scale: 0.6;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Outfit', sans-serif;
+  background: linear-gradient(120deg, var(--bg-color) 0%, #ebedee 100%);
+  min-height: 100vh;
+  user-select: none;
+  font-size: calc(16px * var(--scale));
+}
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+}
+
+#root {
+  height: 100%;
+  width: 100%;
+}
+
+.game-container {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+}
+
+.closet-panel {
+  width: calc(350px * var(--scale));
+  background-color: var(--panel-bg);
+  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+  padding: calc(20px * var(--scale));
+  overflow-y: auto;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+}
+
+.closet-panel h1 {
+  color: var(--text-color);
+  text-align: center;
+  margin-bottom: calc(20px * var(--scale));
+  font-size: calc(2rem * var(--scale));
+  background: -webkit-linear-gradient(var(--primary-color), #fbc2eb);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.closet-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: calc(15px * var(--scale));
+  padding-bottom: calc(20px * var(--scale));
+}
+
+.closet-item {
+  width: 100%;
+  height: auto;
+  cursor: grab;
+  transition: transform 0.2s;
+  object-fit: contain;
+  max-height: calc(150px * var(--scale));
+  background: #f8f9fa;
+  border-radius: calc(10px * var(--scale));
+  padding: calc(5px * var(--scale));
+}
+
+.closet-item:hover {
+  transform: scale(1.05);
+  background: #fff0f5;
+}
+
+.closet-item:active {
+  cursor: grabbing;
+}
+
+.model-area {
+  flex-grow: 1;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-image: radial-gradient(#e0c3fc 1px, transparent 1px);
+  background-size: calc(20px * var(--scale));
+  overflow: hidden;
+}
+
+.model-img {
+  max-height: 90vh;
+  pointer-events: none;
+  z-index: 1;
+  user-select: none;
+}
+
+/* Rnd component styles */
+.draggable-item {
+  cursor: move;
+}
+
+.draggable-item:active {
+  cursor: grabbing;
+}
+
+.controls {
+  position: absolute;
+  top: calc(10px * var(--scale));
+  right: calc(10px * var(--scale));
+  z-index: 1000;
+  display: flex;
+  gap: calc(10px * var(--scale));
+}
+
+.btn {
+  padding: calc(8px * var(--scale)) calc(16px * var(--scale));
+  background: var(--primary-color);
+  color: white;
+  border: none;
+  border-radius: calc(5px * var(--scale));
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: bold;
+  font-size: calc(14px * var(--scale));
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  transition: all 0.2s ease;
+}
+
+.btn:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+/* Scrollbar personalizado */
+::-webkit-scrollbar {
+  width: calc(8px * var(--scale));
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--primary-color);
+  border-radius: calc(4px * var(--scale));
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #c2185b;
+}

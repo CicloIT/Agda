@@ -1,0 +1,234 @@
+:root {
+  --primary-color: #d81b60;
+  --secondary-color: #fce4ec;
+  --accent-color: #8e24aa;
+  --bg-gradient: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+  --card-bg: #ffffff;
+  --text-color: #333;
+  --shadow-soft: 0 10px 20px rgba(0, 0, 0, 0.05);
+  --shadow-hover: 0 15px 30px rgba(0, 0, 0, 0.1);
+  
+  /* Escalas base - ajustadas para 4K */
+  --scale: 0.7;
+}
+
+/* Pantalla 4K (3840x2160) - 65" */
+@media (min-width: 3840px) {
+  :root {
+    --scale: 0.9;
+  }
+}
+
+/* Pantalla 2K-4K (2560px+) */
+@media (min-width: 2560px) and (max-width: 3839px) {
+  :root {
+    --scale: 0.75;
+  }
+}
+
+/* Pantalla Full HD Grande (1920px+) */
+@media (min-width: 1920px) and (max-width: 2559px) {
+  :root {
+    --scale: 0.65;
+  }
+}
+
+/* Pantalla grande (1440px+) */
+@media (min-width: 1440px) and (max-width: 1919px) {
+  :root {
+    --scale: 0.6;
+  }
+}
+
+/* Pantalla normal */
+@media (min-width: 1024px) and (max-width: 1439px) {
+  :root {
+    --scale: 1;
+  }
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Outfit', sans-serif;
+  background: var(--bg-gradient);
+  min-height: 100vh;
+  user-select: none;
+  font-size: calc(16px * var(--scale));
+}
+
+.App {
+  max-width: calc(900px * var(--scale));
+  margin: 0 auto;
+  padding: calc(40px * var(--scale)) calc(20px * var(--scale));
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.logo-container {
+  margin-bottom: calc(20px * var(--scale));
+}
+
+.game-logo {
+  max-width: calc(250px * var(--scale));
+  height: auto;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.1));
+}
+
+.game-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(10px * var(--scale));
+  margin-bottom: calc(30px * var(--scale));
+}
+
+h1 {
+  font-size: calc(2.5rem * var(--scale));
+  margin: 0;
+  background: -webkit-linear-gradient(45deg, var(--primary-color), var(--accent-color));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-transform: uppercase;
+  letter-spacing: calc(2px * var(--scale));
+}
+
+.turns-counter {
+  background: white;
+  padding: calc(8px * var(--scale)) calc(20px * var(--scale));
+  border-radius: calc(20px * var(--scale));
+  box-shadow: var(--shadow-soft);
+  font-size: calc(1.2rem * var(--scale));
+  color: var(--accent-color);
+  font-weight: bold;
+  display: flex;
+  gap: calc(8px * var(--scale));
+  align-items: center;
+}
+
+.turns-counter span {
+  color: var(--primary-color);
+  font-size: calc(1.4rem * var(--scale));
+}
+
+button {
+  background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+  border: none;
+  padding: calc(12px * var(--scale)) calc(30px * var(--scale));
+  color: white;
+  border-radius: calc(50px * var(--scale));
+  cursor: pointer;
+  font-size: calc(1.1rem * var(--scale));
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: calc(1px * var(--scale));
+  box-shadow: 0 4px 15px rgba(216, 27, 96, 0.3);
+  transition: all 0.3s ease;
+  margin-bottom: calc(40px * var(--scale));
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(216, 27, 96, 0.4);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: calc(20px * var(--scale));
+  width: 100%;
+  max-width: calc(800px * var(--scale));
+}
+
+/* Modal Styles */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(5px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  animation: fadeIn 0.3s ease;
+}
+
+.modal {
+  background: white;
+  padding: calc(40px * var(--scale));
+  border-radius: calc(20px * var(--scale));
+  text-align: center;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+  max-width: calc(400px * var(--scale));
+  width: 90%;
+  animation: slideUp 0.3s ease;
+}
+
+.modal h2 {
+  color: var(--primary-color);
+  font-size: calc(2rem * var(--scale));
+  margin-bottom: calc(10px * var(--scale));
+}
+
+.modal p {
+  font-size: calc(1.2rem * var(--scale));
+  margin-bottom: calc(30px * var(--scale));
+  color: var(--text-color);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Responsive para pantallas pequeñas */
+@media (max-width: 1024px) {
+  :root {
+    --scale: 1;
+  }
+}
+
+@media (max-width: 768px) {
+  .card-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .card-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .game-logo {
+    max-width: calc(180px * var(--scale));
+  }
+
+  h1 {
+    font-size: calc(2rem * var(--scale));
+  }
+}

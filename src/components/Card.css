@@ -1,0 +1,107 @@
+:root {
+  /* Escala base - ajustada para 4K */
+  --scale: 0.7;
+}
+
+/* Pantalla 4K (3840x2160) */
+@media (min-width: 3840px) {
+  :root {
+    --scale: 0.9;
+  }
+}
+
+/* Pantalla 2K-4K (2560px+) */
+@media (min-width: 2560px) and (max-width: 3839px) {
+  :root {
+    --scale: 0.75;
+  }
+}
+
+/* Pantalla Full HD Grande (1920px+) */
+@media (min-width: 1920px) and (max-width: 2559px) {
+  :root {
+    --scale: 0.65;
+  }
+}
+
+/* Pantalla grande (1440px+) */
+@media (min-width: 1440px) and (max-width: 1919px) {
+  :root {
+    --scale: 0.6;
+  }
+}
+
+.card {
+  position: relative;
+  aspect-ratio: 3/4;
+  cursor: pointer;
+  perspective: 1000px;
+}
+
+/* The container for the front and back */
+.card > div {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.4, 0.0, 0.2, 1);
+  border-radius: calc(15px * var(--scale));
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+}
+
+.card > div.flipped {
+  transform: rotateY(180deg);
+}
+
+/* Common styles for front and back faces */
+.card .front,
+.card .back {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  backface-visibility: hidden;
+  border-radius: calc(15px * var(--scale));
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Front Face (The Image) */
+.card .front {
+  background: white;
+  transform: rotateY(180deg);
+  border: calc(2px * var(--scale)) solid #fff;
+}
+
+.card .front img {
+  width: 90%;
+  height: 90%;
+  object-fit: contain;
+}
+
+/* Back Face (The Pattern/Logo) */
+.card .back {
+  background: linear-gradient(135deg, #fce4ec 0%, #f8bbd0 100%);
+  border: calc(2px * var(--scale)) solid white;
+  transform: rotateY(0deg);
+}
+
+/* Optional: Add a pattern or logo to the back */
+.card .back::after {
+  content: '';
+  width: 60%;
+  height: 60%;
+  background-image: url('/AGDALOGO.png');
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  opacity: 0.5;
+  filter: grayscale(100%);
+}
+
+.card:hover > div {
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+}
